@@ -50,6 +50,8 @@ jobs:
 
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     if: needs.matrix.outputs.has_valid_build_matrix == 'true'
     env:
       ZEPHYR_VERSION: 4.5.0
@@ -145,7 +147,12 @@ jobs:
         run: |
           pip install -r zephyr/scripts/requirements-base.txt
           west zephyr-export
-          west sdk install --gnu-toolchains arm-zephyr-eabi
+
+      - name: Install ARM SDK
+        working-directory: ${{ env.base_dir }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: west sdk install --gnu-toolchains arm-zephyr-eabi --personal-access-token "$GH_TOKEN"
 
       - name: Apply reviewed pinned-module fixes
         run: python3 "$GITHUB_WORKSPACE/tests/patch_modules.py" "${{ env.base_dir }}"
