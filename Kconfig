@@ -1,3 +1,12 @@
+# The pinned ZMK owns the scanner drivers. Zephyr 4.5 removed their API.
+config KSCAN
+    bool "ZMK keyboard scanner"
+
+config KSCAN_INIT_PRIORITY
+    int
+    default 90
+    depends on KSCAN
+
 rsource "modules/non-lipo/Kconfig"
 rsource "modules/threshold-layer/Kconfig"
 rsource "modules/pointer-mode/Kconfig"

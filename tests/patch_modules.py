@@ -17,6 +17,17 @@ if actual != expected:
     raise SystemExit(f"Prospector revision changed: {actual}")
 # The CI module cache can hold a previously patched tree; start from the pinned commit.
 subprocess.run(["git", "-C", str(module), "checkout", "--", "."], check=True)
+
+# Port the pinned sources to Zephyr 4.5. A warm west cache may already
+# contain the patch. Require the entire diff to apply in one direction.
+patch_dir = Path(__file__).resolve().parents[1] / "patches"
+for project in ("zephyr", "zmk", "zmk-driver-paw3222", "prospector-zmk-module"):
+    patch = str(patch_dir / f"{project}.patch")
+    command = ["git", "-C", str(workspace / project), "apply"]
+    applied = subprocess.run([*command, "--reverse", "--check", patch], capture_output=True)
+    if applied.returncode != 0:
+        subprocess.run([*command, patch], check=True)
+
 path = module / "boards/shields/prospector_adapter/src/layouts/classic/battery_bar.c"
 source = path.read_text()
 old = "return (struct battery_update_state){.source = 0, .level = 0};"

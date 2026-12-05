@@ -1,0 +1,40 @@
+diff --git a/cmake/modules/zephyr_default.cmake b/cmake/modules/zephyr_default.cmake
+index 28727cc5b..001605f81 100644
+--- a/cmake/modules/zephyr_default.cmake
++++ b/cmake/modules/zephyr_default.cmake
+@@ -80,6 +80,9 @@ list(APPEND zephyr_cmake_modules zephyr_module)
+ 
+ list(APPEND zephyr_cmake_modules boards)
+ list(APPEND zephyr_cmake_modules shields)
++if(EXISTS "${APPLICATION_SOURCE_DIR}/boards/post_boards_shields.cmake")
++  list(APPEND zephyr_cmake_modules "${APPLICATION_SOURCE_DIR}/boards/post_boards_shields.cmake")
++endif()
+ list(APPEND zephyr_cmake_modules snippets)
+ list(APPEND zephyr_cmake_modules hwm_v2)
+ list(APPEND zephyr_cmake_modules configuration_files)
+diff --git a/include/zephyr/pm/device.h b/include/zephyr/pm/device.h
+index ca45c4b1b..abc3c96c9 100644
+--- a/include/zephyr/pm/device.h
++++ b/include/zephyr/pm/device.h
+@@ -351,7 +351,7 @@ BUILD_ASSERT(offsetof(struct pm_device_isr, base) == 0);
+  */
+ #define Z_PM_DEVICE_NAME(dev_id) _CONCAT(__pm_device_, dev_id)
+ 
+-#ifdef CONFIG_PM
++#if defined(CONFIG_PM) || defined(CONFIG_ZMK_PM_DEVICE_SUSPEND_RESUME)
+ /**
+  * @brief Define device PM slot.
+  *
+diff --git a/soc/nordic/CMakeLists.txt b/soc/nordic/CMakeLists.txt
+index 77eaa3221..4d5364d2a 100644
+--- a/soc/nordic/CMakeLists.txt
++++ b/soc/nordic/CMakeLists.txt
+@@ -18,6 +18,8 @@ zephyr_library_sources(
+ set(dt_binding_includes ${DTS_INCLUDE_FILES})
+ list(FILTER dt_binding_includes INCLUDE REGEX "/dt-bindings/.*\.h$")
+ 
++# ZMK keymap aliases (Q, RC, ...) collide with CMSIS field names.
++list(FILTER dt_binding_includes EXCLUDE REGEX "dt-bindings/(zmk|voltball)/")
+ set(include_flag $<TARGET_PROPERTY:compiler,include_file>$<SEMICOLON>)
+ 
+ set_source_files_properties(

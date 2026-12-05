@@ -1,0 +1,370 @@
+diff --git a/app/CMakeLists.txt b/app/CMakeLists.txt
+index c41153c..93f15da 100644
+--- a/app/CMakeLists.txt
++++ b/app/CMakeLists.txt
+@@ -5,6 +5,8 @@ set(CONFIG_APPLICATION_DEFINED_SYSCALL true)
+ set(ZEPHYR_BOARD_ALIASES "boards/aliases.cmake")
+ set(ZEPHYR_EXTRA_MODULES "${ZMK_EXTRA_MODULES};${CMAKE_CURRENT_SOURCE_DIR}/module;${CMAKE_CURRENT_SOURCE_DIR}/keymap-module")
+ 
++list(APPEND SNIPPET_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
++
+ # Find Zephyr. This also loads Zephyr's build system.
+ find_package(Zephyr REQUIRED HINTS ../zephyr)
+ project(zmk)
+diff --git a/app/Kconfig b/app/Kconfig
+index fcfdfcb..7e374a8 100644
+--- a/app/Kconfig
++++ b/app/Kconfig
+@@ -666,12 +666,7 @@ endmenu # Advanced
+ 
+ endmenu # ZMK
+ 
+-if SOC_FAMILY_NORDIC_NRF
+ 
+-config NRF_SOC_VALIDATE_HEADERS_DISABLED
+-    default y
+-
+-endif
+ 
+ config KERNEL_BIN_NAME
+     default "zmk"
+diff --git a/app/boards/kbdfans/tofu65/board.yml b/app/boards/kbdfans/tofu65/board.yml
+index 9441c64..358214e 100644
+--- a/app/boards/kbdfans/tofu65/board.yml
++++ b/app/boards/kbdfans/tofu65/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: tofu65
+   name: tofu65
+   vendor: kbdfans
+   socs:
+diff --git a/app/boards/keebio/bdn9/board.yml b/app/boards/keebio/bdn9/board.yml
+index a2c5917..1a2491a 100644
+--- a/app/boards/keebio/bdn9/board.yml
++++ b/app/boards/keebio/bdn9/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: bdn9
+   name: bdn9
+   vendor: keebio
+   socs:
+diff --git a/app/boards/kinesis/adv360pro/board.yml b/app/boards/kinesis/adv360pro/board.yml
+index 8ec7f8f..0395b56 100644
+--- a/app/boards/kinesis/adv360pro/board.yml
++++ b/app/boards/kinesis/adv360pro/board.yml
+@@ -1,11 +1,13 @@
+ boards:
+   - name: adv360pro_left
++    full_name: adv360pro_left
+     vendor: kinesis
+     socs:
+       - name: nrf52840
+         variants:
+           - name: zmk
+   - name: adv360pro_right
++    full_name: adv360pro_right
+     vendor: kinesis
+     socs:
+       - name: nrf52840
+diff --git a/app/boards/lowprokb/corneish_zen/board.yml b/app/boards/lowprokb/corneish_zen/board.yml
+index aafdcbd..24b3f25 100644
+--- a/app/boards/lowprokb/corneish_zen/board.yml
++++ b/app/boards/lowprokb/corneish_zen/board.yml
+@@ -1,5 +1,6 @@
+ boards:
+   - name: corneish_zen_left
++    full_name: corneish_zen_left
+     vendor: lowprokb
+     socs:
+       - name: nrf52840
+@@ -13,6 +14,7 @@ boards:
+         - name: 2.0.0
+         - name: 1.0.0
+   - name: corneish_zen_right
++    full_name: corneish_zen_right
+     vendor: lowprokb
+     socs:
+       - name: nrf52840
+diff --git a/app/boards/mechwild/s40nc/board.yml b/app/boards/mechwild/s40nc/board.yml
+index 6170061..37533f3 100644
+--- a/app/boards/mechwild/s40nc/board.yml
++++ b/app/boards/mechwild/s40nc/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: s40nc
+   name: s40nc
+   vendor: mechwild
+   socs:
+diff --git a/app/boards/moergo/glove80/board.yml b/app/boards/moergo/glove80/board.yml
+index fcbd7cf..66716f4 100644
+--- a/app/boards/moergo/glove80/board.yml
++++ b/app/boards/moergo/glove80/board.yml
+@@ -1,9 +1,11 @@
+ boards:
+   - name: glove80_rh
++    full_name: glove80_rh
+     vendor: moergo
+     socs:
+       - name: nrf52840
+   - name: glove80_lh
++    full_name: glove80_lh
+     vendor: moergo
+     socs:
+       - name: nrf52840
+diff --git a/app/boards/nicekeyboards/nice60/board.yml b/app/boards/nicekeyboards/nice60/board.yml
+index e945cbf..7c6a80e 100644
+--- a/app/boards/nicekeyboards/nice60/board.yml
++++ b/app/boards/nicekeyboards/nice60/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: nice60
+   name: nice60
+   vendor: nicekeyboards
+   socs:
+diff --git a/app/boards/olkb/planck/board.yml b/app/boards/olkb/planck/board.yml
+index dd30d7c..5ce2677 100644
+--- a/app/boards/olkb/planck/board.yml
++++ b/app/boards/olkb/planck/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: planck
+   name: planck
+   vendor: olkb
+   socs:
+diff --git a/app/boards/olkb/preonic/board.yml b/app/boards/olkb/preonic/board.yml
+index 95992c3..34d4477 100644
+--- a/app/boards/olkb/preonic/board.yml
++++ b/app/boards/olkb/preonic/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: preonic
+   name: preonic
+   vendor: olkb
+   socs:
+diff --git a/app/boards/pierrechevalier83/ferris/board.yml b/app/boards/pierrechevalier83/ferris/board.yml
+index 6fb3af3..c7370e7 100644
+--- a/app/boards/pierrechevalier83/ferris/board.yml
++++ b/app/boards/pierrechevalier83/ferris/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: ferris
+   name: ferris
+   vendor: pierrechevalier83
+   socs:
+diff --git a/app/boards/polarityworks/bt60/board.yml b/app/boards/polarityworks/bt60/board.yml
+index 2f9a8b8..4a1a569 100644
+--- a/app/boards/polarityworks/bt60/board.yml
++++ b/app/boards/polarityworks/bt60/board.yml
+@@ -1,11 +1,13 @@
+ boards:
+   - name: bt60_hs
++    full_name: bt60_hs
+     vendor: polarityworks
+     socs:
+       - name: nrf52840
+         variants:
+           - name: zmk
+   - name: bt60
++    full_name: bt60
+     vendor: polarityworks
+     socs:
+       - name: nrf52840
+diff --git a/app/boards/polarityworks/bt65/board.yml b/app/boards/polarityworks/bt65/board.yml
+index 7392a40..903071b 100644
+--- a/app/boards/polarityworks/bt65/board.yml
++++ b/app/boards/polarityworks/bt65/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: bt65
+   name: bt65
+   vendor: polarityworks
+   socs:
+diff --git a/app/boards/polarityworks/bt75/board.yml b/app/boards/polarityworks/bt75/board.yml
+index 5a8057c..844e2c5 100644
+--- a/app/boards/polarityworks/bt75/board.yml
++++ b/app/boards/polarityworks/bt75/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: bt75
+   name: bt75
+   vendor: polarityworks
+   socs:
+diff --git a/app/boards/seeed/xiao_ble/xiao_ble_zmk_defconfig b/app/boards/seeed/xiao_ble/xiao_ble_zmk_defconfig
+index fd85e27..f980275 100644
+--- a/app/boards/seeed/xiao_ble/xiao_ble_zmk_defconfig
++++ b/app/boards/seeed/xiao_ble/xiao_ble_zmk_defconfig
+@@ -8,6 +8,8 @@ CONFIG_HW_STACK_PROTECTION=y
+ # Enable GPIO
+ CONFIG_GPIO=y
+ 
++# ZMK initializes its HID and CDC interfaces with the legacy stack.
++CONFIG_USB_DEVICE_STACK_NEXT=n
+ CONFIG_ZMK_USB=y
+ CONFIG_ZMK_BLE=y
+ 
+diff --git a/app/include/drivers/behavior.h b/app/include/drivers/behavior.h
+index 56c26a0..8672794 100644
+--- a/app/include/drivers/behavior.h
++++ b/app/include/drivers/behavior.h
+@@ -445,4 +445,4 @@ z_impl_behavior_sensor_keymap_binding_process(struct zmk_behavior_binding *bindi
+  * @}
+  */
+ 
+-#include <syscalls/behavior.h>
++#include <zephyr/syscalls/behavior.h>
+diff --git a/app/include/drivers/ext_power.h b/app/include/drivers/ext_power.h
+index 287679e..76bb825 100644
+--- a/app/include/drivers/ext_power.h
++++ b/app/include/drivers/ext_power.h
+@@ -101,4 +101,4 @@ static inline int z_impl_ext_power_get(const struct device *dev) {
+  * @}
+  */
+ 
+-#include <syscalls/ext_power.h>
++#include <zephyr/syscalls/ext_power.h>
+diff --git a/app/include/drivers/input_processor.h b/app/include/drivers/input_processor.h
+index fac4459..acb2070 100644
+--- a/app/include/drivers/input_processor.h
++++ b/app/include/drivers/input_processor.h
+@@ -68,4 +68,4 @@ static inline int z_impl_zmk_input_processor_handle_event(const struct device *d
+     return api->handle_event(dev, event, param1, param2, state);
+ }
+ 
+-#include <syscalls/input_processor.h>
++#include <zephyr/syscalls/input_processor.h>
+diff --git a/app/module/boards/joric/nrfmicro/board.yml b/app/module/boards/joric/nrfmicro/board.yml
+index 1cfcc49..6056310 100644
+--- a/app/module/boards/joric/nrfmicro/board.yml
++++ b/app/module/boards/joric/nrfmicro/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: nrfmicro
+   name: nrfmicro
+   vendor: joric
+   socs:
+diff --git a/app/module/boards/jpconstantineau/bluemicro840/board.yml b/app/module/boards/jpconstantineau/bluemicro840/board.yml
+index 0a9ebdd..e5149b5 100644
+--- a/app/module/boards/jpconstantineau/bluemicro840/board.yml
++++ b/app/module/boards/jpconstantineau/bluemicro840/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: bluemicro840
+   name: bluemicro840
+   vendor: jpconstantineau
+   socs:
+diff --git a/app/module/boards/keycapsss/puchi_ble/board.yml b/app/module/boards/keycapsss/puchi_ble/board.yml
+index d192a30..3c65c4f 100644
+--- a/app/module/boards/keycapsss/puchi_ble/board.yml
++++ b/app/module/boards/keycapsss/puchi_ble/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: puchi_ble
+   name: puchi_ble
+   vendor: keycapsss
+   socs:
+diff --git a/app/module/boards/makerdiary/nrf52840_m2/board.yml b/app/module/boards/makerdiary/nrf52840_m2/board.yml
+index a1675e2..0e0e5c7 100644
+--- a/app/module/boards/makerdiary/nrf52840_m2/board.yml
++++ b/app/module/boards/makerdiary/nrf52840_m2/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: nrf52840_m2
+   name: nrf52840_m2
+   vendor: makerdiary
+   socs:
+diff --git a/app/module/boards/mechwild/pillbug/board.yml b/app/module/boards/mechwild/pillbug/board.yml
+index abd1504..cd42a01 100644
+--- a/app/module/boards/mechwild/pillbug/board.yml
++++ b/app/module/boards/mechwild/pillbug/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: pillbug
+   name: pillbug
+   vendor: mechwild
+   socs:
+diff --git a/app/module/boards/nicekeyboards/nice_nano/board.yml b/app/module/boards/nicekeyboards/nice_nano/board.yml
+index 8917195..0a8d031 100644
+--- a/app/module/boards/nicekeyboards/nice_nano/board.yml
++++ b/app/module/boards/nicekeyboards/nice_nano/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: nice_nano
+   name: nice_nano
+   vendor: nicekeyboards
+   socs:
+diff --git a/app/module/boards/qmk/proton_c/board.yml b/app/module/boards/qmk/proton_c/board.yml
+index 54ecb64..7ab5138 100644
+--- a/app/module/boards/qmk/proton_c/board.yml
++++ b/app/module/boards/qmk/proton_c/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: proton_c
+   name: proton_c
+   vendor: qmk
+   socs:
+diff --git a/app/module/boards/zhiayang/mikoto/board.yml b/app/module/boards/zhiayang/mikoto/board.yml
+index d1f7155..aa36587 100644
+--- a/app/module/boards/zhiayang/mikoto/board.yml
++++ b/app/module/boards/zhiayang/mikoto/board.yml
+@@ -1,4 +1,5 @@
+ board:
++  full_name: mikoto
+   name: mikoto
+   vendor: zhiayang
+   revision:
+diff --git a/app/module/drivers/kscan/CMakeLists.txt b/app/module/drivers/kscan/CMakeLists.txt
+index 5b05af7..187048c 100644
+--- a/app/module/drivers/kscan/CMakeLists.txt
++++ b/app/module/drivers/kscan/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ # Copyright (c) 2020-2023 The ZMK Contributors
+ # SPDX-License-Identifier: MIT
+ 
+-zephyr_library_amend()
++zephyr_library_named(drivers__kscan)
+ 
+ zephyr_library_sources_ifdef(CONFIG_ZMK_KSCAN_GPIO_DRIVER kscan_gpio.c)
+ zephyr_library_sources_ifdef(CONFIG_ZMK_KSCAN_GPIO_MATRIX kscan_gpio_matrix.c)
+diff --git a/app/src/ble.c b/app/src/ble.c
+index 51b172b..0af9927 100644
+--- a/app/src/ble.c
++++ b/app/src/ble.c
+@@ -56,7 +56,7 @@ enum advertising_type {
+ #define CURR_ADV(adv) (adv << 4)
+ 
+ #define ZMK_ADV_CONN_NAME                                                                          \
+-    BT_LE_ADV_PARAM(BT_LE_ADV_OPT_CONN | BT_LE_ADV_OPT_USE_NAME | BT_LE_ADV_OPT_FORCE_NAME_IN_AD,  \
++    BT_LE_ADV_PARAM(BT_LE_ADV_OPT_CONN,                                                            \
+                     BT_GAP_ADV_FAST_INT_MIN_2, BT_GAP_ADV_FAST_INT_MAX_2, NULL)
+ 
+ static struct zmk_ble_profile profiles[ZMK_BLE_PROFILE_COUNT];
+@@ -70,6 +70,7 @@ BUILD_ASSERT(
+     "ERROR: BLE device name is too long. Max length: " STRINGIFY(CONFIG_BT_DEVICE_NAME_MAX));
+ 
+ static struct bt_data zmk_ble_ad[] = {
++    BT_DATA(BT_DATA_NAME_COMPLETE, DEVICE_NAME, DEVICE_NAME_LEN),
+     BT_DATA_BYTES(BT_DATA_GAP_APPEARANCE, BT_BYTES_LIST_LE16(CONFIG_BT_DEVICE_APPEARANCE)),
+     BT_DATA_BYTES(BT_DATA_FLAGS, (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR)),
+     BT_DATA_BYTES(BT_DATA_UUID16_SOME, BT_UUID_16_ENCODE(BT_UUID_HIDS_VAL), /* HID Service */
+@@ -167,6 +168,8 @@ bool zmk_ble_profile_is_connected(uint8_t index) {
+     advertising_status = ZMK_ADV_DIR;
+ 
+ #define CHECKED_OPEN_ADV()                                                                         \
++    zmk_ble_ad[0].data = (const uint8_t *)bt_get_name();                                           \
++    zmk_ble_ad[0].data_len = strlen(bt_get_name());                                                \
+     err = bt_le_adv_start(ZMK_ADV_CONN_NAME, zmk_ble_ad, ARRAY_SIZE(zmk_ble_ad), NULL, 0);         \
+     if (err) {                                                                                     \
+         LOG_ERR("Advertising failed to start (err %d)", err);                                      \
+diff --git a/app/src/studio/Kconfig b/app/src/studio/Kconfig
+index 1f4da6d..6495302 100644
+--- a/app/src/studio/Kconfig
++++ b/app/src/studio/Kconfig
+@@ -81,8 +81,6 @@ config ZMK_STUDIO_TRANSPORT_BLE
+     default y
+ 
+ 
+-config BT_CONN_TX_MAX
+-    default 64 if ZMK_STUDIO_TRANSPORT_BLE
+ 
+ if ZMK_STUDIO_TRANSPORT_BLE
+ 

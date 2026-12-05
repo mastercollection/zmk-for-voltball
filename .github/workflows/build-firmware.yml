@@ -49,10 +49,10 @@ jobs:
           fi
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: needs.matrix.outputs.has_valid_build_matrix == 'true'
-    container:
-      image: zmkfirmware/zmk-build-arm@sha256:edb1c953438c6f720ddb79c3762f3972013b7fbbaf4fff3592fc869983e7afc5
+    env:
+      ZEPHYR_VERSION: 4.5.0
     needs: matrix
     name: Build
     strategy:
@@ -119,6 +119,12 @@ jobs:
             ${{ runner.os }}-build-
             ${{ runner.os }}-
 
+      - name: Prepare west
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install west==1.5.0
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
       - name: West Init
         working-directory: ${{ env.base_dir }}
         run: west init -l "${{ env.base_dir }}/${{ inputs.config_path }}"
@@ -136,7 +142,10 @@ jobs:
 
       - name: West Zephyr export
         working-directory: ${{ env.base_dir }}
-        run: west zephyr-export
+        run: |
+          pip install -r zephyr/scripts/requirements-base.txt
+          west zephyr-export
+          west sdk install --gnu-toolchains arm-zephyr-eabi
 
       - name: Apply reviewed pinned-module fixes
         run: python3 "$GITHUB_WORKSPACE/tests/patch_modules.py" "${{ env.base_dir }}"

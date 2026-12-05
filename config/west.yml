@@ -17,6 +17,16 @@ manifest:
     - name: urob
       url-base: https://github.com/urob
   projects:
+    # Override ZMK's imported Zephyr and use the matching Nordic HAL.
+    - name: zephyr
+      url: https://github.com/zephyrproject-rtos/zephyr
+      revision: 41d10b59730406bbab4ca9f1fbbe9e96aafb4966 # v4.5.0
+      import:
+        name-allowlist: [cmsis, cmsis_6, hal_nordic, mbedtls, tf-psa-crypto, tf-psa-crypto-drivers, nanopb, segger, zcbor]
+    - name: lvgl
+      remote: zmkfirmware
+      path: modules/lib/gui/lvgl
+      revision: 1cf1b2438380fe157a310a345fb4387ddbc93090
     - name: zmk
       remote: zmkfirmware
       revision: 4dd95d7840eb3d5a3f59bb29fbf1ab054715ef85
